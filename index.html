@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+            <div class="div9" style="display: none;">📜</div>
+        <div class="div10" style="display: none;">10</div>
+        <div class="div11" style="display: none;">11</div>
+    <title>Interface de Jogo Fantasia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="parent">
+        <div class="div1">
+            <div class="viewport" id="viewport">
+                <!-- Wizard NPC -->
+                <div class="wizard-npc" id="wizardNpc">
+                    <div class="wizard-body">🧙‍♂️</div>
+                    <div class="wizard-name">
+                        Mago Ancião
+                        <span class="quest-indicator" id="wizardQuestIndicator">!</span>
+                    </div>
+                </div>
+                
+                <!-- Father NPC -->
+                <div class="father-npc" id="fatherNpc">
+                    <div class="father-body">👨‍🦳</div>
+                    <div class="father-name">
+                        Pai Aflito
+                        <span class="quest-indicator" id="fatherQuestIndicator">!</span>
+                    </div>
+                </div>
+                
+                <!-- Monster NPC -->
+                <div class="monster-npc" id="monsterNpc">
+                    <div class="monster-name">Omvej do Vale Mental</div>
+                    <div class="monster-body">👹</div>
+                    <div class="monster-health-bar">
+                        <div class="health-bar-bg">
+                            <div class="health-bar-fill" id="monsterHealthFill"></div>
+                        </div>
+                        <div class="health-bar-text" id="monsterHealthText">10000 / 10000</div>
+                    </div>
+                </div>
+                
+
+            </div>
+            
+            <!-- Minimap -->
+            <div class="minimap" id="minimap">
+                <div class="minimap-image" id="minimapImage"></div>
+                <div class="quest-markers-minimap" id="questMarkersMinima"></div>
+            </div>
+            
+            <!-- Speech Status Indicator -->
+            <div class="speech-status" id="speechStatus">🎤 Voz: Ativo</div>
+            
+            <!-- Quest Panel -->
+            <div class="quest-panel" id="questPanel">
+                <div class="quest-header" id="questHeader">
+                    <span>📜 Missões</span>
+                    <button class="quest-toggle" id="questToggle">▼</button>
+                </div>
+                <div class="quest-content" id="questContent">
+                    <div class="quest-item active" id="quest-tutorial">
+                        <span>🎯 Converse com o Mago Ancião</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+                <div class="div2">🎒<span class="hotkey">I</span></div>
+        <div class="div3">📜<span class="hotkey">Q</span></div>
+        <div class="div4">❤️<span class="hotkey">4</span></div>
+        <div class="div5">🔥<span class="hotkey">5</span></div>
+        <div class="div6">❄️<span class="hotkey">6</span></div>
+        <div class="div7">⚡<span class="hotkey">7</span></div>
+        <div class="div8">🌊<span class="hotkey">8</span></div>
+        <div class="div9">📜<span class="hotkey">9</span></div>
+        <div class="div10">10</div>
+        <div class="div11">11</div>
+    </div>
+    
+    <!-- Modal for full map -->
+    <div class="modal" id="mapModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h3 class="modal-title">Mapa Completo</h3>
+            <div class="map-container">
+                <img src="images/map.png" 
+                     alt="Mapa Completo de Fantasia" class="modal-image">
+                <div class="quest-markers-modal" id="questMarkersModal"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quest Modal -->
+    <div class="modal" id="questModal">
+        <div class="modal-content quest-modal-content">
+            <button class="modal-close" id="questModalClose">&times;</button>
+            <h2 class="modal-title">📜 Relatório de Missões</h2>
+            <div class="quest-categories">
+                <div class="quest-category">
+                    <h3>🔄 Missões Ativas</h3>
+                    <div class="quest-list" id="activeQuestsList">
+                        <!-- Active quests will be populated here -->
+                    </div>
+                </div>
+                <div class="quest-category">
+                    <h3>✅ Missões Concluídas</h3>
+                    <div class="quest-list" id="completedQuestsList">
+                        <!-- Completed quests will be populated here -->
+                    </div>
+                </div>
+                <div class="quest-category">
+                    <h3>🗺️ Mapa Interativo</h3>
+                    <div class="interactive-map-container">
+                        <div class="interactive-map" id="interactiveMap">
+                            <img src="images/map.png" alt="Mapa do Mundo" class="map-background">
+                            <div class="quest-markers-container" id="questMarkersModal"></div>
+                            <div class="player-marks-container" id="playerMarksContainer"></div>
+                        </div>
+                        <div class="map-instructions">
+                            <p>💡 <strong>Clique</strong> no mapa para adicionar uma marca pessoal</p>
+                            <p>🖱️ <strong>Passe o mouse</strong> sobre as marcas para ver detalhes</p>
+                            <p>🗑️ <strong>Clique direito</strong> para editar ou remover marcas</p>
+                            <p>🎯 <strong>Clique nos pontos coloridos</strong> para teleportar até NPCs</p>
+                            <button id="testQuestMarkers" style="margin-top: 10px; padding: 5px 10px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer;">🔍 Testar Quest Markers</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Player Mark Creation Modal -->
+    <div class="modal" id="playerMarkModal">
+        <div class="modal-content player-mark-modal-content">
+            <button class="modal-close" id="playerMarkModalClose">&times;</button>
+            <h2 class="modal-title">📍 Nova Marca Pessoal</h2>
+            <div class="mark-form">
+                <div class="form-group" style="display:none;">
+                    <label for="markTitle">Título da Marca:</label>
+                    <input type="text" id="markTitle" placeholder="Ex: Tesouro escondido" maxlength="50" value="PlaceHolder">
+                </div>
+                <div class="form-group" style="display:none;">
+                    <label for="markDescription">Descrição (opcional):</label>
+                    <textarea id="markDescription" placeholder="Adicione detalhes sobre este local..." maxlength="200"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="markIcon">Ícone:</label>
+                    <select id="markIcon">
+                        <option value="📍">📍 Localização</option>
+                        <option value="⭐">⭐ Importante</option>
+                        <option value="💎">💎 Tesouro</option>
+                        <option value="⚔️">⚔️ Combate</option>
+                        <option value="🏠">🏠 Abrigo</option>
+                        <option value="💧">💧 Água</option>
+                        <option value="🌿">🌿 Recursos</option>
+                        <option value="❓">❓ Mistério</option>
+                        <option value="⚠️">⚠️ Perigo</option>
+                        <option value="🚩">🚩 Objetivo</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="createMarkBtn" class="btn-primary">✅ Criar Marca</button>
+                    <button type="button" id="cancelMarkBtn" class="btn-secondary">❌ Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Player Mark Context Menu -->
+    <div class="context-menu" id="playerMarkContextMenu">
+        <div class="context-menu-item" id="editMarkOption">
+            <span class="context-icon">✏️</span>
+            <span class="context-text">Editar Marca</span>
+        </div>
+        <div class="context-menu-item" id="deleteMarkOption">
+            <span class="context-icon">🗑️</span>
+            <span class="context-text">Remover Marca</span>
+        </div>
+    </div>
+    
+    <!-- Help Modal -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content help-content">
+            <button class="modal-close" id="helpModalClose">&times;</button>
+            <h2 class="modal-title">Ajuda & Controles do Jogo</h2>
+            
+            <div class="help-sections">
+                <div class="help-section">
+                    <h3>🎮 Controles de Movimento</h3>
+                    <div class="key-bindings">
+                        <div class="key-binding">
+                            <span class="keys">WASD / Setas</span>
+                            <span class="description">Olhar ao redor (mover esquerda/direita pela paisagem)</span>
+                        </div>
+                        <div class="key-binding">
+                            <span class="keys">T</span>
+                            <span class="description">Alternar entre Modo Movimento e Modo Entrada Normal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="help-section">
+                    <h3>🔥 Magias & Ações</h3>
+                    <div class="key-bindings">
+                        <div class="key-binding">
+                            <span class="keys">5</span>
+                            <span class="description">Lançar magia Bola de Fogo</span>
+                        </div>
+                        <div class="key-binding">
+                            <span class="keys">2-9</span>
+                            <span class="description">Slots de ação (clique na div correspondente ou pressione a tecla numérica)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="help-section">
+                    <h3>🗺️ Navegação</h3>
+                    <div class="key-bindings">
+                        <div class="key-binding">
+                            <span class="keys">Clicar Minimapa</span>
+                            <span class="description">Abrir visualização do mapa completo</span>
+                        </div>
+                        <div class="key-binding">
+                            <span class="keys">Minimapa</span>
+                            <span class="description">Mostra sua posição atual no mundo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="help-section">
+                    <h3>� Comandos de Voz</h3>
+                    <div class="key-bindings">
+                        <div class="key-binding">
+                            <span class="keys">F</span>
+                            <span class="description">Ativar/Desativar reconhecimento de voz</span>
+                        </div>
+                        <div class="key-binding">
+                            <span class="keys">"direita" / "esquerda"</span>
+                            <span class="description">Mover câmera horizontalmente</span>
+                        </div>
+                        <div class="key-binding">
+                            <span class="keys">"mapa"</span>
+                            <span class="description">Abrir visualização do mapa completo</span>
+                        </div>
+                        <div class="key-binding">
+                            <span class="keys">"fechar"</span>
+                            <span class="description">Fechar todos os modais abertos</span>
+                        </div>
+                        <div class="key-binding">
+                            <span class="keys">"fogo" / "bola de fogo"</span>
+                            <span class="description">Lançar magia de Bola de Fogo</span>
+                        </div>
+                        <div class="key-binding">
+                            <span class="keys">"gelo" / "nevasca"</span>
+                            <span class="description">Lançar magia de Nevasca</span>
+                        </div>
+                    </div>
+                    <div class="voice-status-info">
+                        <p><strong>Status:</strong> Quando ativo, um indicador 🎤 aparecerá na tela mostrando o estado do reconhecimento de voz.</p>
+                    </div>
+                </div>
+                
+                <div class="help-section">
+                    <h3>�🆘 Sistema</h3>
+                    <div class="key-bindings">
+                        <div class="key-binding">
+                            <span class="keys">F1</span>
+                            <span class="description">Abrir/Fechar este menu de ajuda</span>
+                        </div>
+                        <div class="key-binding">
+                            <span class="keys">Escape</span>
+                            <span class="description">Fechar qualquer modal aberto</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="help-section">
+                    <h3>📋 Modos de Entrada</h3>
+                    <div class="mode-info">
+                        <div class="mode">
+                            <strong>Modo Movimento (Padrão):</strong> WASD controla movimento da câmera, teclas numéricas ativam magias/ações
+                        </div>
+                        <div class="mode">
+                            <strong>Modo Entrada Normal:</strong> Todas as teclas funcionam como entrada de texto regular (útil para chat/digitação)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Speech API Confirmation Modal -->
+    <div class="modal speech-confirmation-modal" id="speechConfirmModal">
+        <div class="modal-content speech-confirm-content">
+            <h2 class="modal-title">🎤 Reconhecimento de Voz</h2>
+            <div class="speech-confirm-body">
+                <p>Deseja ativar o reconhecimento de voz?</p>
+                <p class="speech-info">Com esta funcionalidade você poderá usar comandos de voz como:</p>
+                <ul class="voice-commands-preview">
+                    <li><strong>"direita"</strong> / <strong>"esquerda"</strong> - Mover a câmera</li>
+                    <li><strong>"mapa"</strong> - Abrir mapa completo</li>
+                    <li><strong>"fechar"</strong> - Fechar modais</li>
+                    <li><strong>"fogo"</strong> / <strong>"bola de fogo"</strong> - Lançar magia de fogo</li>
+                    <li><strong>"gelo"</strong> / <strong>"nevasca"</strong> - Lançar magia de gelo</li>
+                </ul>
+                <p class="speech-note">Você pode ativar/desativar a qualquer momento pressionando <strong>F</strong></p>
+                <div class="speech-buttons">
+                    <button class="speech-btn speech-btn-yes" id="speechYes">✓ Sim, Ativar</button>
+                    <button class="speech-btn speech-btn-no" id="speechNo">✗ Não, Obrigado</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Player Stats Bars (Top Left) -->
+    <div class="player-stats-container">
+        <!-- Health Bar -->
+        <div class="player-stat-bar health-bar">
+            <div class="stat-bar-label">❤️ Vida</div>
+            <div class="stat-bar-container">
+                <div class="stat-bar-bg">
+                    <div class="stat-bar-fill health-fill" id="playerHealthFill"></div>
+                </div>
+                <div class="stat-bar-text" id="playerHealthText">100 / 100</div>
+            </div>
+        </div>
+        
+        <!-- Mana Bar -->
+        <div class="player-stat-bar mana-bar">
+            <div class="stat-bar-label">💧 Mana</div>
+            <div class="stat-bar-container">
+                <div class="stat-bar-bg">
+                    <div class="stat-bar-fill mana-fill" id="playerManaFill"></div>
+                </div>
+                <div class="stat-bar-text" id="playerManaText">100 / 100</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Voice Status Indicator (Top Left) -->
+    <div class="voice-status-indicator-fixed" id="voiceStatusFixed">
+        🎤 Voz: Inativo
+    </div>
+    
+    <!-- Voice Debug Panel (Bottom Right) -->
+    <div class="voice-debug-panel" id="voiceDebugPanel" style="display: none;">
+        <div class="debug-header">🔧 Debug - Web Speech API</div>
+        <div class="debug-content">
+            <div class="debug-row">
+                <span class="debug-label">Status:</span>
+                <span class="debug-value" id="debugStatus">Inativo</span>
+            </div>
+            <div class="debug-row">
+                <span class="debug-label">Permissão:</span>
+                <span class="debug-value" id="debugPermission">--</span>
+            </div>
+            <div class="debug-row">
+                <span class="debug-label">Microfone:</span>
+                <span class="debug-value" id="debugMicrophone">--</span>
+            </div>
+            <div class="debug-row">
+                <span class="debug-label">Ouvindo:</span>
+                <span class="debug-value" id="debugListening">--</span>
+            </div>
+            <div class="debug-row">
+                <span class="debug-label">O que eu disse:</span>
+                <span class="debug-value" id="debugRawSpeech">--</span>
+            </div>
+            <div class="debug-row">
+                <span class="debug-label">Último comando:</span>
+                <span class="debug-value" id="debugLastCommand">--</span>
+            </div>
+            <div class="debug-row">
+                <span class="debug-label">Confiança:</span>
+                <span class="debug-value" id="debugConfidence">--</span>
+            </div>
+            <div class="debug-row">
+                <span class="debug-label">Processado:</span>
+                <span class="debug-value" id="debugProcessed">--</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Inventory Modal -->
+    <div class="modal" id="inventoryModal">
+        <div class="modal-content inventory-modal-content">
+            <div class="inventory-header">
+                <h3 class="inventory-title">Inventário</h3>
+                <button class="modal-close" id="inventoryModalClose">&times;</button>
+            </div>
+            <div class="inventory-grid">
+                <div class="item-slot" id="slot1"></div>
+                <div class="item-slot" id="slot2"></div>
+                <div class="item-slot" id="slot3"></div>
+                <div class="item-slot" id="slot4"></div>
+                <div class="item-slot" id="slot5"></div>
+                <div class="item-slot" id="slot6"></div>
+                <div class="item-slot" id="slot7"></div>
+                <div class="item-slot" id="slot8"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Death Modal -->
+    <div class="modal death-modal" id="deathModal">
+        <div class="modal-content death-content">
+            <div class="death-icon">💀</div>
+            <h2 class="death-title">VOCÊ MORREU</h2>
+            <p class="death-message">Sua jornada chegou ao fim...</p>
+            <p class="death-subtitle">O Vale Mental provou ser mais perigoso do que esperava.</p>
+            <button class="death-restart-btn" id="deathRestartBtn">🔄 COMEÇAR NOVAMENTE</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
