@@ -11,7 +11,7 @@ html, body {
 
 .parent {
     display: grid;
-    grid-template-columns: repeat(10, 1fr);
+    grid-template-columns: repeat(7, 1fr);
     grid-template-rows: 1fr auto;
     gap: 0px;
     height: 100vh;
@@ -1437,7 +1437,7 @@ html, body {
     transform: scale(1.1);
     border-color: #f39c12;
     box-shadow: 0 0 15px rgba(243, 156, 18, 0.6);
-    background-color: #2ecc71;
+    background-color: #f39c12;
     z-index: 10;
 }
 
@@ -1518,6 +1518,14 @@ html, body {
     align-items: center;
     font-size: 2em;
 }
+.div6:hover {
+    transform: scale(1.1);
+    border-color: #87ceeb;
+    box-shadow: 0 0 15px rgba(135, 206, 235, 0.6);
+    background-color: #87ceeb;
+    z-index: 10;
+}
+
 
 .div7 {
     grid-column: 6;
@@ -1530,6 +1538,13 @@ html, body {
     justify-content: center;
     align-items: center;
     font-size: 2em;
+}
+.div7:hover {
+    transform: scale(1.1);
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    background-color: #ffd700;
+    z-index: 10;
 }
 
 .div8 {
